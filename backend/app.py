@@ -9,9 +9,13 @@ load_dotenv()
 
 app = FastAPI(title="API Emails")
 
-# Modelo de dados
+
 class Email(BaseModel):
-    email: str
+    remetente: str
+    assunto: str
+    conteudo: str
+    categoria: str  # "produtivo" ou "improdutivo"
+    resposta_automatica: str
 
 def get_db_connection():
     return pymysql.connect(
@@ -33,12 +37,14 @@ def list_emails():
     conn.close()
     return result
 
-# Rota para adicionar email
 @app.post("/emails", status_code=201)
 def add_email(email: Email):
     conn = get_db_connection()
     with conn.cursor() as cursor:
-        cursor.execute("INSERT INTO emails (email) VALUES (%s)", (email.email,))
+        cursor.execute("""
+            INSERT INTO emails (remetente, assunto, conteudo, categoria, resposta_automatica)
+            VALUES (%s, %s, %s, %s, %s)
+        """, (email.remetente, email.assunto, email.conteudo, email.categoria, email.resposta_automatica))
         conn.commit()
     conn.close()
     return {"message": "Email adicionado com sucesso!"}
