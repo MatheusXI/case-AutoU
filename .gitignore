@@ -3,6 +3,7 @@
 # =========================
 
 # Variáveis de ambiente
+.env
 backend/.env
 
 # Arquivos Python compilados
@@ -15,6 +16,7 @@ backend/*.pyd
 backend/venv/
 backend/.venv/
 backend/case_AutoU_venv/
+
 
 # Logs
 backend/*.log
