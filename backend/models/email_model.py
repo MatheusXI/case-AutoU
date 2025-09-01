@@ -8,10 +8,20 @@ class EmailBase(BaseModel):
     remetente: str
     assunto: str
     conteudo: str
+    dt_envio: str
 
+    @classmethod
+    def from_dict(cls, data: dict):
+        # converter datetime para string YYYY-MM-DD
+        dt = data.get("dt_envio")
+        if isinstance(dt, datetime):
+            data["dt_envio"] = dt.strftime("%Y-%m-%d")
+        return cls(**data)
 
-class EmailCreate(EmailBase):
-    pass
+class EmailCreate(BaseModel):
+    remetente:str
+    assunto: str
+    conteudo: str
 
 
 class EmailUpdate(BaseModel):

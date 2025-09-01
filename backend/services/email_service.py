@@ -72,12 +72,11 @@ def update_email_service(email_id: int, email: EmailUpdate):
 
 def delete_email_service(email_id: int):
     conn = get_db_connection()
-    email_by_id = get_email_by_id_service(email_id)
     try:
         with conn.cursor() as cursor:
             cursor.execute(queries.delete_email_by_id(), (email_id,))
             conn.commit()
-            return email_by_id
+            return {"message": f"Email de id = {email_id} deletado com sucesso"}
     except OperationalError as e:
         print(f"Error occurred: {e}")
         raise RuntimeError(f"Falha ao deletar email de id {email_id}")

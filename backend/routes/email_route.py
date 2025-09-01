@@ -18,10 +18,11 @@ def list_emails():
     return list_emails
 
 # Adicionar email
-@router.post("/", response_model=List[EmailBase], status_code=201)
+@router.post("/", status_code=201)
 def add_email(email: EmailCreate):
     try:
-        return add_email_service(email)
+        add_email_service(email)
+        return {"message": "Email criado com sucesso"}
     except RuntimeError as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -48,12 +49,12 @@ def update_email(id: int, email: EmailCreate):
         raise HTTPException(status_code=500, detail=str(e))
 
 # Deletar email
-@router.delete("/{id}", response_model=EmailBase)
+@router.delete("/{id}")
 def delete_email(id: int):
     try:
         result = delete_email_service(id)
+        if not result:
+            raise HTTPException(status_code=404, detail="Email não encontrado")
     except RuntimeError as e:
         raise HTTPException(status_code=500, detail=str(e))
-    if not result:
-        raise HTTPException(status_code=404, detail="Email não encontrado")
-    return {"message": "Email deletado com sucesso"}
+    return {"message": f"Email de id = {id} deletado com sucesso"}
